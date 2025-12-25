@@ -19,7 +19,7 @@ const GlowEffects = () => {
           animationDelay: "1.5s",
         }}
       />
-      
+        
       {/* Right side soft glow */}
       <div
         className="absolute bottom-20 right-0 w-[40vw] h-[40vh] animate-neon-pulse"

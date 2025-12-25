@@ -7,8 +7,10 @@ const projects = [
     id: 1,
     title: "TechVision Pro",
     category: "Web Application",
-    description: "A cutting-edge SaaS platform with AI-powered analytics and real-time collaboration features.",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80",
+    description:
+      "A cutting-edge SaaS platform with AI-powered analytics and real-time collaboration features.",
+    image:
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80",
     tags: ["React", "Node.js", "AI"],
     color: "from-neon-purple to-neon-pink",
   },
@@ -16,8 +18,10 @@ const projects = [
     id: 2,
     title: "FinanceFlow",
     category: "Fintech",
-    description: "Modern banking dashboard with seamless payment integration and financial insights.",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80",
+    description:
+      "Modern banking dashboard with seamless payment integration and financial insights.",
+    image:
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80",
     tags: ["Next.js", "Stripe", "Charts"],
     color: "from-neon-blue to-neon-cyan",
   },
@@ -25,8 +29,10 @@ const projects = [
     id: 3,
     title: "CreativeHub",
     category: "E-commerce",
-    description: "Stunning marketplace for digital artists with NFT integration and creator tools.",
-    image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&q=80",
+    description:
+      "Stunning marketplace for digital artists with NFT integration and creator tools.",
+    image:
+      "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&q=80",
     tags: ["Vue.js", "Web3", "Design"],
     color: "from-neon-pink to-neon-magenta",
   },
@@ -34,8 +40,10 @@ const projects = [
     id: 4,
     title: "HealthSync",
     category: "Healthcare",
-    description: "Patient management system with telemedicine capabilities and health tracking.",
-    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80",
+    description:
+      "Patient management system with telemedicine capabilities and health tracking.",
+    image:
+      "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80",
     tags: ["React", "HIPAA", "Mobile"],
     color: "from-neon-cyan to-neon-blue",
   },
@@ -44,7 +52,7 @@ const projects = [
 const ProjectsSection = () => {
   const ref = useRef<HTMLElement>(null);
   const [hoveredId, setHoveredId] = useState<number | null>(null);
-  
+
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"],
@@ -55,13 +63,18 @@ const ProjectsSection = () => {
   return (
     <section
       ref={ref}
+      id="projects"
       className="relative min-h-screen py-32 overflow-hidden"
       style={{
-        background: "linear-gradient(180deg, hsl(260 100% 2%) 0%, hsl(217 40% 6%) 50%, hsl(260 100% 2%) 100%)",
+        background:
+          "linear-gradient(180deg, hsl(260 100% 2%) 0%, hsl(217 40% 6%) 50%, hsl(260 100% 2%) 100%)",
       }}
     >
       {/* Floating orbs */}
-      <motion.div style={{ y: parallaxY }} className="absolute inset-0 pointer-events-none">
+      <motion.div
+        style={{ y: parallaxY }}
+        className="absolute inset-0 pointer-events-none"
+      >
         <div className="absolute top-20 right-20 w-64 h-64 rounded-full bg-neon-blue/10 blur-[80px]" />
         <div className="absolute bottom-40 left-20 w-48 h-48 rounded-full bg-neon-cyan/10 blur-[60px]" />
       </motion.div>
@@ -116,11 +129,11 @@ const ProjectsSection = () => {
               key={project.id}
               initial={{ opacity: 0, y: 100, scale: 0.9 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ 
-                duration: 0.8, 
+              transition={{
+                duration: 0.8,
                 delay: index * 0.15,
                 type: "spring",
-                stiffness: 80
+                stiffness: 80,
               }}
               viewport={{ once: true, margin: "-50px" }}
               onHoverStart={() => setHoveredId(project.id)}
@@ -140,7 +153,9 @@ const ProjectsSection = () => {
                 />
 
                 {/* Gradient overlay */}
-                <div className={`absolute inset-0 bg-gradient-to-t ${project.color} opacity-0 group-hover:opacity-70 transition-opacity duration-500`} />
+                <div
+                  className={`absolute inset-0 bg-gradient-to-t ${project.color} opacity-0 group-hover:opacity-70 transition-opacity duration-500`}
+                />
 
                 {/* Content overlay */}
                 <motion.div
@@ -201,7 +216,9 @@ const ProjectsSection = () => {
                   <h4 className="font-semibold text-foreground group-hover:text-gradient transition-all duration-300">
                     {project.title}
                   </h4>
-                  <span className="text-sm text-muted-foreground">{project.category}</span>
+                  <span className="text-sm text-muted-foreground">
+                    {project.category}
+                  </span>
                 </div>
                 <motion.div
                   whileHover={{ x: 5 }}

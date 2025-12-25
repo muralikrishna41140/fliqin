@@ -7,24 +7,30 @@ const testimonials = [
     id: 1,
     name: "Sarah Johnson",
     role: "CEO, TechStart",
-    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80",
-    content: "FLiQin transformed our digital presence completely. Their attention to detail and innovative approach exceeded all our expectations.",
+    avatar:
+      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80",
+    content:
+      "FLiQin transformed our digital presence completely. Their attention to detail and innovative approach exceeded all our expectations.",
     rating: 5,
   },
   {
     id: 2,
     name: "Michael Chen",
     role: "Founder, InnovateCo",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80",
-    content: "Working with FLiQin was a game-changer. They delivered a world-class product on time and within budget. Highly recommended!",
+    avatar:
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80",
+    content:
+      "Working with FLiQin was a game-changer. They delivered a world-class product on time and within budget. Highly recommended!",
     rating: 5,
   },
   {
     id: 3,
     name: "Emily Rodriguez",
     role: "Marketing Director, BrandX",
-    avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80",
-    content: "The team's creativity and technical expertise are unmatched. Our new website has significantly improved our conversion rates.",
+    avatar:
+      "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80",
+    content:
+      "The team's creativity and technical expertise are unmatched. Our new website has significantly improved our conversion rates.",
     rating: 5,
   },
 ];
@@ -37,14 +43,20 @@ const TestimonialsSection = () => {
   });
 
   const rotateX = useTransform(scrollYProgress, [0, 0.5, 1], [10, 0, -10]);
-  const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0.5, 1, 1, 0.5]);
+  const opacity = useTransform(
+    scrollYProgress,
+    [0, 0.2, 0.8, 1],
+    [0.5, 1, 1, 0.5]
+  );
 
   return (
     <section
       ref={ref}
+      id="testimonials"
       className="relative min-h-screen py-32 overflow-hidden"
       style={{
-        background: "linear-gradient(180deg, hsl(260 100% 2%) 0%, hsl(285 40% 6%) 50%, hsl(260 100% 2%) 100%)",
+        background:
+          "linear-gradient(180deg, hsl(260 100% 2%) 0%, hsl(285 40% 6%) 50%, hsl(260 100% 2%) 100%)",
       }}
     >
       {/* Decorative elements */}
@@ -95,7 +107,8 @@ const TestimonialsSection = () => {
             viewport={{ once: true }}
             className="text-muted-foreground max-w-2xl mx-auto text-lg"
           >
-            Don't just take our word for it. Here's what our clients have to say about working with us.
+            Don't just take our word for it. Here's what our clients have to say
+            about working with us.
           </motion.p>
         </motion.div>
 
@@ -109,17 +122,17 @@ const TestimonialsSection = () => {
               key={testimonial.id}
               initial={{ opacity: 0, y: 60, rotateY: -10 }}
               whileInView={{ opacity: 1, y: 0, rotateY: 0 }}
-              transition={{ 
-                duration: 0.8, 
+              transition={{
+                duration: 0.8,
                 delay: index * 0.2,
                 type: "spring",
-                stiffness: 80
+                stiffness: 80,
               }}
               viewport={{ once: true }}
-              whileHover={{ 
-                y: -10, 
+              whileHover={{
+                y: -10,
                 rotateY: 5,
-                boxShadow: "0 30px 60px hsl(285 100% 60% / 0.15)"
+                boxShadow: "0 30px 60px hsl(285 100% 60% / 0.15)",
               }}
               className="glass p-8 rounded-2xl transform-gpu relative group"
             >
@@ -163,8 +176,12 @@ const TestimonialsSection = () => {
                   whileHover={{ scale: 1.1 }}
                 />
                 <div>
-                  <h4 className="font-semibold text-foreground">{testimonial.name}</h4>
-                  <span className="text-sm text-muted-foreground">{testimonial.role}</span>
+                  <h4 className="font-semibold text-foreground">
+                    {testimonial.name}
+                  </h4>
+                  <span className="text-sm text-muted-foreground">
+                    {testimonial.role}
+                  </span>
                 </div>
               </div>
 

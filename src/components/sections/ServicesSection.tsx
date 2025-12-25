@@ -1,12 +1,21 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useState } from "react";
-import { Code, Palette, Rocket, Smartphone, Globe, Zap, ArrowUpRight } from "lucide-react";
+import {
+  Code,
+  Palette,
+  Rocket,
+  Smartphone,
+  Globe,
+  Zap,
+  ArrowUpRight,
+} from "lucide-react";
 
 const services = [
   {
     icon: Palette,
     title: "UI/UX Design",
-    description: "Beautiful, intuitive interfaces that captivate users and drive engagement.",
+    description:
+      "Beautiful, intuitive interfaces that captivate users and drive engagement.",
     color: "from-neon-purple to-neon-pink",
     accent: "neon-purple",
     number: "01",
@@ -14,7 +23,8 @@ const services = [
   {
     icon: Code,
     title: "Web Development",
-    description: "Custom websites built with cutting-edge technologies for optimal performance.",
+    description:
+      "Custom websites built with cutting-edge technologies for optimal performance.",
     color: "from-neon-pink to-neon-magenta",
     accent: "neon-pink",
     number: "02",
@@ -22,7 +32,8 @@ const services = [
   {
     icon: Smartphone,
     title: "Mobile Apps",
-    description: "Native and cross-platform mobile applications that users love.",
+    description:
+      "Native and cross-platform mobile applications that users love.",
     color: "from-neon-blue to-neon-cyan",
     accent: "neon-blue",
     number: "03",
@@ -30,7 +41,8 @@ const services = [
   {
     icon: Globe,
     title: "Digital Strategy",
-    description: "Comprehensive digital strategies to grow your online presence.",
+    description:
+      "Comprehensive digital strategies to grow your online presence.",
     color: "from-neon-cyan to-neon-blue",
     accent: "neon-cyan",
     number: "04",
@@ -38,7 +50,8 @@ const services = [
   {
     icon: Rocket,
     title: "Brand Identity",
-    description: "Memorable brand experiences that set you apart from competitors.",
+    description:
+      "Memorable brand experiences that set you apart from competitors.",
     color: "from-neon-magenta to-neon-purple",
     accent: "neon-magenta",
     number: "05",
@@ -46,7 +59,8 @@ const services = [
   {
     icon: Zap,
     title: "Performance",
-    description: "Lightning-fast optimization for better user experience and SEO.",
+    description:
+      "Lightning-fast optimization for better user experience and SEO.",
     color: "from-neon-purple to-neon-blue",
     accent: "neon-purple",
     number: "06",
@@ -56,7 +70,7 @@ const services = [
 const ServicesSection = () => {
   const ref = useRef<HTMLElement>(null);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  
+
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"],
@@ -67,13 +81,18 @@ const ServicesSection = () => {
   return (
     <section
       ref={ref}
+      id="services"
       className="relative min-h-screen py-32 overflow-hidden"
       style={{
-        background: "linear-gradient(180deg, hsl(260 100% 2%) 0%, hsl(320 30% 6%) 50%, hsl(260 100% 2%) 100%)",
+        background:
+          "linear-gradient(180deg, hsl(260 100% 2%) 0%, hsl(320 30% 6%) 50%, hsl(260 100% 2%) 100%)",
       }}
     >
       {/* Animated orbs */}
-      <motion.div style={{ y: backgroundY }} className="absolute inset-0 pointer-events-none">
+      <motion.div
+        style={{ y: backgroundY }}
+        className="absolute inset-0 pointer-events-none"
+      >
         <div className="absolute top-1/4 right-1/4 w-96 h-96 rounded-full bg-neon-pink/5 blur-[120px]" />
         <div className="absolute bottom-1/4 left-1/4 w-80 h-80 rounded-full bg-neon-purple/5 blur-[100px]" />
       </motion.div>
@@ -115,8 +134,8 @@ const ServicesSection = () => {
             viewport={{ once: true }}
             className="text-muted-foreground max-w-md lg:text-right"
           >
-            End-to-end digital solutions crafted with precision, 
-            passion, and a relentless pursuit of excellence.
+            End-to-end digital solutions crafted with precision, passion, and a
+            relentless pursuit of excellence.
           </motion.p>
         </div>
 
@@ -127,14 +146,16 @@ const ServicesSection = () => {
               key={service.title}
               initial={{ opacity: 0, y: 60 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ 
-                duration: 0.6, 
+              transition={{
+                duration: 0.6,
                 delay: index * 0.1,
               }}
               viewport={{ once: true, margin: "-50px" }}
               onMouseEnter={() => setHoveredIndex(index)}
               onMouseLeave={() => setHoveredIndex(null)}
-              className={`group relative ${index === 0 || index === 3 ? 'md:col-span-2 lg:col-span-1' : ''}`}
+              className={`group relative ${
+                index === 0 || index === 3 ? "md:col-span-2 lg:col-span-1" : ""
+              }`}
             >
               <motion.div
                 animate={{
@@ -188,7 +209,9 @@ const ServicesSection = () => {
                       }}
                       className={`p-3 rounded-full bg-${service.accent}/10 group-hover:bg-${service.accent}/20 transition-colors`}
                     >
-                      <ArrowUpRight className={`w-5 h-5 text-${service.accent}`} />
+                      <ArrowUpRight
+                        className={`w-5 h-5 text-${service.accent}`}
+                      />
                     </motion.div>
                   </div>
 
@@ -200,7 +223,9 @@ const ServicesSection = () => {
                     }}
                     className="my-auto"
                   >
-                    <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${service.color} p-0.5`}>
+                    <div
+                      className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${service.color} p-0.5`}
+                    >
                       <div className="w-full h-full rounded-2xl bg-background flex items-center justify-center">
                         <service.icon className="w-7 h-7 text-foreground" />
                       </div>
@@ -239,7 +264,9 @@ const ServicesSection = () => {
                 </div>
 
                 {/* Corner accent */}
-                <div className={`absolute bottom-0 right-0 w-32 h-32 bg-gradient-to-tl ${service.color} opacity-0 group-hover:opacity-5 transition-opacity blur-2xl`} />
+                <div
+                  className={`absolute bottom-0 right-0 w-32 h-32 bg-gradient-to-tl ${service.color} opacity-0 group-hover:opacity-5 transition-opacity blur-2xl`}
+                />
               </motion.div>
             </motion.div>
           ))}

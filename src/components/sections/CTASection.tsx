@@ -16,9 +16,11 @@ const CTASection = () => {
   return (
     <section
       ref={ref}
+      id="contact"
       className="relative py-32 overflow-hidden"
       style={{
-        background: "linear-gradient(180deg, hsl(260 100% 2%) 0%, hsl(260 50% 4%) 100%)",
+        background:
+          "linear-gradient(180deg, hsl(260 100% 2%) 0%, hsl(260 50% 4%) 100%)",
       }}
     >
       {/* Animated gradient orbs */}
@@ -62,7 +64,9 @@ const CTASection = () => {
             className="inline-flex items-center gap-2 px-4 py-2 mb-8 rounded-full bg-gradient-to-r from-neon-purple/20 to-neon-pink/20 border border-neon-purple/30"
           >
             <Sparkles className="w-4 h-4 text-neon-purple" />
-            <span className="text-sm font-medium text-foreground">Ready to Transform?</span>
+            <span className="text-sm font-medium text-foreground">
+              Ready to Transform?
+            </span>
           </motion.div>
 
           {/* Headline */}
@@ -86,8 +90,8 @@ const CTASection = () => {
             viewport={{ once: true }}
             className="text-lg md:text-xl text-muted-foreground mb-12 max-w-2xl mx-auto font-serif italic"
           >
-            Transform your vision into reality. Partner with us to create digital experiences
-            that captivate, engage, and convert.
+            Transform your vision into reality. Partner with us to create
+            digital experiences that captivate, engage, and convert.
           </motion.p>
 
           {/* CTA Buttons */}

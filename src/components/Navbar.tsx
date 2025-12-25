@@ -5,9 +5,10 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   const navItems = [
-    { name: "FLiQin Solutions", href: "#solutions" },
-    { name: "Studio", href: "#studio" },
-    { name: "Agency", href: "#agency" },
+    { name: "About", href: "#about" },
+    { name: "Services", href: "#services" },
+    { name: "Projects", href: "#projects" },
+    { name: "Testimonials", href: "#testimonials" },
     { name: "Contact", href: "#contact" },
   ];
 
@@ -26,15 +27,15 @@ const Navbar = () => {
           <div className="glass rounded-full px-2 py-2 flex items-center gap-1">
             {/* Icon */}
             <div className="w-8 h-8 rounded-full bg-gradient-to-br from-neon-purple to-neon-pink flex items-center justify-center mr-2">
-              <svg 
-                viewBox="0 0 24 24" 
+              <svg
+                viewBox="0 0 24 24"
                 className="w-4 h-4 text-foreground"
                 fill="currentColor"
               >
                 <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
               </svg>
             </div>
-            
+
             {navItems.map((item) => (
               <a
                 key={item.name}
